@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#1e1e2f,#3a3a70);
+    color:white;
+    height:100vh;
+}
+
+h1{
+    margin-top:40px;
+}
+
+#result{
+    font-size:28px;
+    margin:30px;
+    padding:20px;
+    border-radius:10px;
+}
+
+button{
+    font-size:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffd633;
+}
+
+.common{color:#ddd;}
+.rare{color:#66ccff;}
+.super{color:#cc66ff;}
+.ultra{color:#ffcc00;}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮 ガチャゲーム</h1>
+
+<div id="result">ボタンを押してガチャを引こう！</div>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<script>
+
+const characters = [
+{ name:"スライム", rarity:"common", rate:60 },
+{ name:"騎士", rarity:"rare", rate:25 },
+{ name:"ドラゴン", rarity:"super", rate:10 },
+{ name:"神竜", rarity:"ultra", rate:5 }
+];
+
+function gacha(){
+
+    let rand = Math.random()*100;
+    let total = 0;
+    let result;
+
+    for(let char of characters){
+        total += char.rate;
+        if(rand <= total){
+            result = char;
+            break;
+        }
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.className = result.rarity;
+    resultDiv.textContent = "✨ " + result.name + " をゲット！";
+}
+
+</script>
+
+</body>
+</html>
